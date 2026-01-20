@@ -50,3 +50,13 @@ test("stats", () => {
   const tasks = [make({ status: "done", doneAt: "2024-01-09T00:00:00.000Z" }), make({ due: "2024-01-01" })];
   assert.deepStrictEqual(T.stats(tasks, now), { total: 2, done: 1, percent: 50, overdue: 1, week: 1 });
 });
+
+test("quick add understands days", () => {
+  const wednesday = new Date(2026, 0, 7);
+  const due = (text) => T.parseQuick(text, wednesday).due;
+  assert.strictEqual(due("Call @today"), "2026-01-07");
+  assert.strictEqual(due("Call @tomorrow"), "2026-01-08");
+  assert.strictEqual(due("Call @fri"), "2026-01-09");
+  assert.strictEqual(due("Call @wednesday"), "2026-01-14");
+  assert.deepStrictEqual(T.parseQuick("Mail bob@monday.com", wednesday), { text: "Mail bob@monday.com", tags: [] });
+});

@@ -34,16 +34,28 @@
     };
   }
 
-  // "Pay rent #home !high" -> text, tags and priority
-  function parseQuick(input) {
+  const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+
+  // "@friday" always means the next one, so on a Friday it is a week away
+  function dateFor(word, now = new Date()) {
+    const name = word.toLowerCase();
+    const index = DAYS.findIndex((item) => item === name || item.slice(0, 3) === name);
+    const add = name === "today" ? 0 : name === "tomorrow" ? 1 : ((index - now.getDay() + 6) % 7) + 1;
+    return today(new Date(now.getFullYear(), now.getMonth(), now.getDate() + add));
+  }
+
+  // "Pay rent #home !high @friday" -> text, tags, priority and due date
+  function parseQuick(input, now = new Date()) {
     const tags = [];
     let priority;
+    let due;
     const text = input
+      .replace(/(^|\s)@(today|tomorrow|sun(?:day)?|mon(?:day)?|tue(?:sday)?|wed(?:nesday)?|thu(?:rsday)?|fri(?:day)?|sat(?:urday)?)\b/gi, (_, space, word) => ((due = dateFor(word, now)), space))
       .replace(/(^|\s)#([\p{L}\p{N}_-]+)/gu, (_, space, tag) => (tags.push(tag), space))
       .replace(/(^|\s)!(low|medium|high)\b/gi, (_, space, level) => ((priority = level.toLowerCase()), space))
       .replace(/\s+/g, " ")
       .trim();
-    return { text, tags, ...(priority && { priority }) };
+    return { text, tags, ...(priority && { priority }), ...(due && { due }) };
   }
 
   function nextDate(date, repeat) {
