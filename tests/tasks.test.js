@@ -60,3 +60,11 @@ test("quick add understands days", () => {
   assert.strictEqual(due("Call @wednesday"), "2026-01-14");
   assert.deepStrictEqual(T.parseQuick("Mail bob@monday.com", wednesday), { text: "Mail bob@monday.com", tags: [] });
 });
+
+test("a streak counts days in a row and survives an empty today", () => {
+  const now = new Date(2026, 2, 10, 9);
+  const done = (day) => make({ status: "done", doneAt: new Date(2026, 2, day, 20).toISOString() });
+  assert.strictEqual(T.streak([], now), 0);
+  assert.strictEqual(T.streak([done(9), done(8), done(8), done(6)], now), 2);
+  assert.strictEqual(T.streak([done(7)], now), 0);
+});

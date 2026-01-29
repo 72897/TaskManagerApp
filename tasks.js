@@ -101,6 +101,19 @@
     return list.sort(order[sort]);
   }
 
+  // Today may still be empty: the row only breaks when a whole day went by
+  function streak(tasks, now = new Date()) {
+    const days = new Set(tasks.filter((task) => task.doneAt).map((task) => today(new Date(task.doneAt))));
+    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (!days.has(today(day))) day.setDate(day.getDate() - 1);
+    let length = 0;
+    while (days.has(today(day))) {
+      length++;
+      day.setDate(day.getDate() - 1);
+    }
+    return length;
+  }
+
   function stats(tasks, now = new Date()) {
     const date = today(now);
     const week = new Date(now.getTime() - 7 * 86400000).toISOString();
@@ -114,7 +127,7 @@
     };
   }
 
-  const api = { STATUSES, PRIORITIES, REPEATS, today, normalize, parseQuick, nextDate, move, visible, stats };
+  const api = { STATUSES, PRIORITIES, REPEATS, today, normalize, parseQuick, nextDate, move, visible, stats, streak };
   if (typeof module !== "undefined") module.exports = api;
   else root.Tasks = api;
 })(typeof self !== "undefined" ? self : this);

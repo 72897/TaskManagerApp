@@ -129,6 +129,8 @@ function render() {
   fill.style.width = `${percent}%`;
   bar.append(fill);
   $("stats").replaceChildren(make("span", { text: `${done} of ${total} done (${percent}%)` }), bar, make("span", { text: `${overdue} overdue` }), make("span", { text: `${week} finished in 7 days` }));
+  const days = Tasks.streak(tasks);
+  if (days > 1) $("stats").append(make("strong", { text: `${days} days in a row` }));
 }
 
 function edit(task) {
