@@ -173,6 +173,17 @@ $("export").addEventListener("click", () => {
   make("a", { href: url, download: `tasks-${Tasks.today()}.json` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
+$("clearDone").addEventListener("click", () => {
+  const left = tasks.filter((task) => task.status !== "done");
+  const removed = tasks.length - left.length;
+  if (!removed) return toast("No finished tasks to clear");
+  undo = tasks;
+  update(left);
+  toast(`Cleared ${removed} finished ${removed === 1 ? "task" : "tasks"}`, () => {
+    update(undo);
+    $("toast").hidden = true;
+  });
+});
 $("import").addEventListener("click", () => $("importFile").click());
 $("importFile").addEventListener("change", async (event) => {
   const [file] = event.target.files;
