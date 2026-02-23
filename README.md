@@ -19,6 +19,7 @@ To-do lists turn into one long column. After a week nobody can see what is urgen
 - Priorities, tags, due dates, overdue marks and subtasks
 - Tasks that repeat daily, weekly or monthly
 - Search, filters, sorting and progress figures
+- Due dates can be exported as a calendar file
 - Export and import as a file, because everything is saved only in your browser
 
 ## Built with

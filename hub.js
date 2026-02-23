@@ -168,10 +168,16 @@ $("addForm").addEventListener("submit", (event) => {
 
 for (const id of ["search", "tag", "dueFilter", "sort"]) $(id).addEventListener("input", render);
 
-$("export").addEventListener("click", () => {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(tasks, null, 2)], { type: "application/json" }));
-  make("a", { href: url, download: `tasks-${Tasks.today()}.json` }).click();
+function download(name, type, text) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  make("a", { href: url, download: name }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+$("export").addEventListener("click", () => download(`tasks-${Tasks.today()}.json`, "application/json", JSON.stringify(tasks, null, 2)));
+$("calendar").addEventListener("click", () => {
+  if (!tasks.some((task) => task.due && task.status !== "done")) return toast("No open task has a due date");
+  download("tasks.ics", "text/calendar", toCalendar(tasks));
 });
 $("clearDone").addEventListener("click", () => {
   const left = tasks.filter((task) => task.status !== "done");
