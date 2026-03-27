@@ -166,6 +166,18 @@ $("addForm").addEventListener("submit", (event) => {
   $("text").focus();
 });
 
+document.addEventListener("keydown", (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey || $("editor").open) return;
+  if (event.target.matches("input, select, textarea")) {
+    if (event.key === "Escape") event.target.blur();
+    return;
+  }
+  const field = { n: "text", "/": "search" }[event.key];
+  if (!field) return;
+  event.preventDefault(); // or the key itself would be typed into the field
+  $(field).focus();
+});
+
 for (const id of ["search", "tag", "dueFilter", "sort"]) $(id).addEventListener("input", render);
 
 function download(name, type, text) {

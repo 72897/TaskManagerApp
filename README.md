@@ -15,6 +15,7 @@ To-do lists turn into one long column. After a week nobody can see what is urgen
 ## Features
 
 - Three columns, with tasks moved by dragging or by button
+- Keyboard shortcuts: `n` for a new task, `/` for the search
 - Quick add: typing `Pay rent !high #home` sets the priority and the tag
 - Priorities, tags, due dates, overdue marks and subtasks
 - Tasks that repeat daily, weekly or monthly
