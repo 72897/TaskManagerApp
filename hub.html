@@ -7,14 +7,78 @@
     <title>Task Manager</title>
   </head>
   <body>
-    <div class="container">
-      <div class="header">
-        <h1>Task Manager</h1>
-        <h2>Stay organized and get things done</h2>
-      </div>
-      <div id="hub"></div>
-    </div>
+    <main class="container">
+      <header class="header">
+        <div>
+          <h1>Task Manager</h1>
+          <p>Stay organized and get things done</p>
+        </div>
+        <div class="tools">
+          <button type="button" id="export">Export</button>
+          <button type="button" id="import">Import</button>
+          <input type="file" id="importFile" accept="application/json" hidden />
+        </div>
+      </header>
 
+      <section class="stats" id="stats" aria-label="Progress"></section>
+
+      <form id="addForm" class="add">
+        <input id="text" placeholder="Enter task... try: Pay rent #home !high" aria-label="Task" maxlength="200" />
+        <select id="priority" aria-label="Priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <input id="due" type="date" aria-label="Due date" />
+        <select id="repeat" aria-label="Repeat">
+          <option value="none">No repeat</option>
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+        </select>
+        <button type="submit">Add Task</button>
+      </form>
+
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search tasks and tags" aria-label="Search" />
+        <select id="tag" aria-label="Tag"></select>
+        <select id="dueFilter" aria-label="Due">
+          <option value="">Any date</option>
+          <option value="today">Due today</option>
+          <option value="overdue">Overdue</option>
+        </select>
+        <select id="sort" aria-label="Sort">
+          <option value="priority">Priority first</option>
+          <option value="due">Due date first</option>
+          <option value="newest">Newest first</option>
+        </select>
+      </div>
+
+      <section class="board" id="board"></section>
+    </main>
+
+    <dialog id="editor">
+      <form method="dialog">
+        <h2>Edit task</h2>
+        <label>Task <input name="text" required maxlength="200" /></label>
+        <label>Priority
+          <select name="priority"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select>
+        </label>
+        <label>Due <input name="due" type="date" /></label>
+        <label>Repeat
+          <select name="repeat"><option value="none">No repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
+        </label>
+        <label>Tags, separated by commas <input name="tags" /></label>
+        <label>Steps, one per line <textarea name="steps" rows="4"></textarea></label>
+        <div class="tools">
+          <button value="save">Save</button>
+          <button value="cancel" formnovalidate>Cancel</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+
+    <script src="tasks.js"></script>
     <script src="hub.js"></script>
   </body>
 </html>
