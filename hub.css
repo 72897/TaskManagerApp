@@ -220,3 +220,58 @@ dialog label > * {
   margin-left: 12px;
   color: #1f2933;
 }
+
+@media (prefers-color-scheme: dark) {
+  body {
+    color: #e4e9ef;
+  }
+
+  .container,
+  dialog {
+    background: #18202b;
+    color: #e4e9ef;
+  }
+
+  h1 {
+    color: #7db8ff;
+  }
+
+  .header p {
+    color: #ff9ac8;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    border-color: #46535f;
+    background: #222d3a;
+    color-scheme: dark;
+  }
+
+  button:hover {
+    background: #2e3d4f;
+  }
+
+  .column {
+    background: #111821;
+  }
+
+  .card {
+    background: #222d3a;
+  }
+
+  .bar {
+    background: #35424f;
+  }
+
+  .meta,
+  .empty {
+    color: #a7b4c1;
+  }
+
+  .late,
+  .danger {
+    color: #ff8a8a;
+  }
+}
