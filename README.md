@@ -28,15 +28,11 @@ To-do lists turn into one long column. After a week nobody can see what is urgen
 - HTML, CSS and JavaScript, no libraries
 - Browser storage
 
-## Run it locally
+## How to run it
 
-```bash
-git clone https://github.com/72897/TaskManagerApp.git
-cd TaskManagerApp
-npx serve .
-```
+1. On this page, click the green **Code** button, then **Download ZIP**. Extract the ZIP file.
 
-Then open the address it prints and go to `/hub.html`. There is nothing to install or build.
+2. Open the extracted folder and double-click `hub.html`. It opens in your browser. Nothing has to be installed.
 
 Tests: `node --test`
 
